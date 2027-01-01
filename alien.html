@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alien world</title>
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box} html,body{margin:0;height:100%;background:#060812;overflow:hidden}
+  body{font:16px/1.5 ui-serif,"Iowan Old Style",Georgia,serif;color:#f1efe2}
+  canvas{display:block;width:100vw;height:100vh;height:100dvh;outline:0;touch-action:none}
+  #load,#start{position:fixed;inset:0;transition:opacity 1.6s;padding:clamp(24px,6vw,72px)}
+  #load{background:#060812;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;z-index:2}
+  #track{height:2px;background:#252a44;max-width:360px} #bar{height:100%;background:#5ff5e6;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+  #what{font-style:italic;color:#a9b3d6}
+  .ready #load{opacity:0;pointer-events:none}
+  #start{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:20px;background:linear-gradient(0deg,#04060ecc,#04060e00 50%)}
+  .in #start{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+  button{font:inherit;font-size:20px;color:#08131c;background:#d9f7f2;border:0;border-radius:3px;padding:12px 26px;cursor:pointer}
+  button:hover{background:#fffde0} button:focus-visible{outline:3px solid #fffde0;outline-offset:3px}
+  #who{display:flex;flex-wrap:wrap;gap:12px}
+  #start p{margin:0;max-width:52ch;text-shadow:0 1px 8px #000}
+  h1{margin:0;font-size:clamp(34px,6vw,60px);font-weight:400;line-height:1.1;text-shadow:0 2px 18px #000} #by{font-size:14px;color:#c3cbe6} a{color:#d9f7f2}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="An alien world"></canvas>
+<div id="start">
+  <div><h1 id="name"></h1><p id="about"></p></div>
+  <div id="who"><button id="go" disabled>Step outside</button></div>
+  <p>W A S D to walk, Shift to run, Space to jump, mouse to look. N changes dusk to day, F is the lamp, M is sound. On a phone, drag to look and hold two fingers to walk.</p>
+  <p id="by">Made with Crayon Humans by Crayon. Plants by AstrobotanyJS. <a href="/">Visit the Amazon</a></p>
+</div>
+<div id="load" role="status"><div id="what">Growing an alien world</div><div id="track"><div id="bar"></div></div></div>
+<script type="module" src="/src/alien/main.js"></script>
+</body>
+</html>

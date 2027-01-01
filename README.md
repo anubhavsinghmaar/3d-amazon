@@ -1,5 +1,9 @@
 # 3D Amazon game
 
+Two worlds to walk in the browser: the Amazon at `/`, and an alien world at `/alien.html`.
+
+## The Amazon
+
 A walkable rainforest in the browser, with a river, a waterfall, wildlife and two rangers, JS and AS. It is a static site built with three.js and Vite. There is no backend.
 
 ## Play it
@@ -18,6 +22,20 @@ npm run dev
 | V | See through their eyes |
 | M | Sound |
 
+## The alien world
+
+Lantern forests, a river and a broken moon, grown from a seed by AstrobotanyJS. You play an explorer made with Crayon Humans. Same movement keys, plus:
+
+| Key | Action |
+|---|---|
+| Space | Jump |
+| N | Change between dusk and day |
+| F | Lamp |
+
+Add `?planet=Reef%20sky` or `?seed=7` to the address for other worlds. Planet names are in `sources/AstrobotanyJS/docs/PLANETS.md` after `npm run setup`. It needs a browser with WebGPU or WebGL 2.
+
+To change the explorer, edit `tools/build-explorer.mjs`. Then run `npm start` in `sources/crayon-humans`, and `node tools/build-explorer.mjs` from the top folder in a second terminal.
+
 `npm test` runs the checks and `npm run build` writes the finished site to `dist/`.
 
 ## Put it on Netlify
@@ -28,9 +46,10 @@ Import this repo in Netlify and deploy. `netlify.toml` already holds the build c
 
 | Folder | Contents |
 |---|---|
-| `src/`, `index.html` | The game |
+| `src/`, `index.html` | The Amazon |
+| `src/alien/`, `alien.html` | The alien world |
 | `public/` | The characters and the macaw |
-| `vendor/` | The tree generator, packed from ProcThreeTree |
+| `vendor/` | The plant libraries, packed from ProcThreeTree and AstrobotanyJS |
 | `tools/` | Setup and the scripts that made the characters |
 | `.claude/skills/` | 32 agent skills. Claude Code loads them when opened in this folder |
 
@@ -42,7 +61,7 @@ The game does not need these to run. To study them or change the characters:
 npm run setup
 ```
 
-This downloads ProcThreeTree, threejs-skills, 3dviz-pro-max, threejs-cinematic-skill-for-agents and Humanoit into `sources/`, each at the exact version used here. three.js itself comes from `npm install`. Git ignores `sources/`.
+This downloads ProcThreeTree, threejs-skills, 3dviz-pro-max, threejs-cinematic-skill-for-agents, AstrobotanyJS, Crayon Humans and Humanoit (about 1.2 GB) into `sources/`, each at the exact version used here. three.js itself comes from `npm install`. Git ignores `sources/`.
 
 The `humanoit-*` skills describe Humanoit's own code, so paths in them start from `sources/humanoit/`.
 

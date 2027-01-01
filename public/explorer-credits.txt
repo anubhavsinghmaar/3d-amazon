@@ -1,0 +1,42 @@
+RIGGED CHARACTER
+
+Credit
+------
+- Wherever you use this character or its animations, you need to credit Crayon: "Made with Crayon Humans by Crayon". Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Work by other people keeps its own terms, listed under Licences. Crediting Crayon does not replace them.
+
+What is in the file
+-------------------
+- glTF 2.0 binary (.glb). 1 unit is 1 metre, Y is up, the character faces +Z and stands at 0.
+- One skeleton, up to 4 bones on each vertex, rest pose is an A pose.
+- 52 face blendshapes with the ARKit names (LOD 0 and LOD 1).
+- Extra bones whose names start with cloth_ carry the simulated movement of the clothes. They are plain bones, no cloth system is needed. When you blend clips they blend too. In animations of your own they have to go with the body: node rig/crayon-rig.mjs make and edit write that, and crayon-character.js does it in three.js. Elsewhere, extras.follows of each of these bones names the bones of the body it goes with, and how much.
+- The clothes come painted: colour with seams, stitches and print, a normal map, and one picture for shade (red), roughness (green) and metal (blue).
+- fabric_weaves: the threads of each cloth as small tiles, for close-ups. The painted pictures are too coarse for single threads. Use NAME_normal as a detail normal map and, where there is one, NAME_tone as a detail colour (middle grey changes nothing), both on the second UV set, which is in metres. The size of a tile is in its name: for 190mm set the tiling to 1000 / 190 = 5.26. The normal maps have green pointing up (OpenGL); flip green in Unreal. This is optional.
+- Where to put them. Godot: Detail in the material, UV2, with UV2 scale. Unity: Detail Map in the Lit shader. Unreal: BlendAngleCorrectedNormals in the material. Blender: a UV Map node set to UVMap.001, then Mapping with the tiling as scale.
+
+Poses and animations of your own
+--------------------------------
+- Start with rig/RIG.md, also when an AI agent does the work. rig/rig.json says in plain words what every bone is and does.
+- Bones with _mid_ or twist in their name keep knees, elbows and wrists full. In animations from elsewhere they have to follow the main bones in every frame. RIG.md says how.
+
+Animations
+----------
+- 30 or 60 keys a second. Clips made to repeat end in _loop.
+- Every clip stays on the spot, so your game moves the character. For walks and runs, the speed to move it at is in the extras of the clip, as metresPerSecond. For clips that move the character by themselves (root motion), choose Moves forward in the download.
+
+Import
+------
+- Godot 4: drop the .glb into the project. Clips that end in _loop repeat by themselves.
+- Blender: File, Import, glTF 2.0.
+- Unity: add the glTFast package (com.unity.cloud.gltfast), then drop the .glb into Assets. Set Loop Time on the clips that end in _loop. Use the clips as they are (Generic or Legacy), as Humanoid retargeting drops the cloth_ bones.
+- Unreal 5: import the .glb with Interchange as a skeletal mesh.
+- Checked in Godot 4.4 and Blender 5.2. Not yet checked in Unity and Unreal.
+
+Licences
+--------
+- Bodies, skins, clothes and shoes: MakeHuman and MPFB (CC0), changed. Suits: suits01 by MargaretToigo (CC0), changed.
+- Motion: Mesh2Motion (CC0), the CMU Graphics Lab Motion Capture Database, Microsoft Rocketbox (MIT) and HOLD (CC BY 4.0), changed.
+- The CMU data was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. It may be used in commercial products, but not resold as motion data, also not in another format.
+- HOLD: Humanoid Omniskill Loco-manipulation Dataset, by RAI Institute and Boston Dynamics, 2026, https://github.com/rai-opensource/hold, licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changed: cut into single moves, fitted to another skeleton and made to repeat. Keep this credit if you use the clips that come from it.
+- Microsoft Rocketbox, MIT License. Copyright (c) 2020 Microsoft. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

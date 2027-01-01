@@ -10,6 +10,8 @@ const repos = {
   'threejs-skills': ['CloudAI-X/threejs-skills', '9dd1234d3a3bbc23be6d0d46bce63c2962b940c6'],
   '3dviz-pro-max': ['viettranx/3dviz-pro-max', 'd077e0e68915c25be8e71d74684d3144fd1c2aca'],
   'threejs-cinematic-skill-for-agents': ['michaelheina/threejs-cinematic-skill-for-agents', '97cabb3a2703d4793ac7ae94aba950fd8318267a'],
+  AstrobotanyJS: ['AdamJSturrock/AstrobotanyJS', 'b0306fa94cb6e23c854ea4ed17eb0b86e273afb8'],
+  'crayon-humans': ['hyp3rclaw/crayon-humans', '981ae1af7c30320dabbd6199372987884667cacc'],
   humanoit: ['azakhary/humanoit', '959065747c8c8a414a30b73dd648870ffa357086'],
 }
 for (const [name, [repo, commit]] of Object.entries(repos)) {
