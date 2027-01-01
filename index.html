@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jungle</title>
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box} html,body{margin:0;height:100%;background:#0a0f0a;overflow:hidden}
+  body{font:16px/1.5 ui-serif,"Iowan Old Style",Georgia,serif;color:#f1efe2}
+  canvas{display:block;width:100vw;height:100vh;height:100dvh;outline:0;touch-action:none}
+  #load,#start{position:fixed;inset:0;transition:opacity 1.6s;padding:clamp(24px,6vw,72px)}
+  #load{background:#0a0f0a;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;z-index:2}
+  #track{height:2px;background:#26301f;max-width:360px} #bar{height:100%;background:#b9c98a;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+  #what{font-style:italic;color:#a9b192}
+  .ready #load{opacity:0;pointer-events:none}
+  #start{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:20px;background:linear-gradient(0deg,#050805cc,#05080500 50%)}
+  .in #start{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+  button{font:inherit;font-size:20px;color:#14190d;background:#e6e4c8;border:0;border-radius:3px;padding:12px 26px;cursor:pointer}
+  button:hover{background:#fffde0} button:focus-visible{outline:3px solid #fffde0;outline-offset:3px}
+  #who{display:flex;flex-wrap:wrap;gap:12px}
+  #start p{margin:0;max-width:52ch;text-shadow:0 1px 8px #000}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="A rainforest river leading to a waterfall"></canvas>
+<div id="start">
+  <div id="who"><button value="JS" disabled>Play as JS</button> <button value="AS" disabled>Play as AS</button></div>
+  <p>W A S D to walk, Shift to run, mouse to look. C swaps between JS and AS, V looks through their eyes, M is sound. On a phone, drag to look and hold two fingers to walk.</p>
+</div>
+<div id="load" role="status"><div id="what">Planting</div><div id="track"><div id="bar"></div></div></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
