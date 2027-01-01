@@ -1,10 +1,12 @@
 # 3D Amazon game
 
-Two worlds to walk in the browser: the Amazon at `/`, and an alien world at `/alien.html`.
+Two worlds to walk in the browser: the Amazon at `/`, and an alien world at `/alien.html`. Each start screen links to the other.
 
-## The Amazon
+| The Amazon | The alien world |
+|---|---|
+| ![A waterfall in the rainforest with sunbeams through the trees](docs/amazon-waterfall.jpg) | ![The explorer walking towards glowing lantern trees and a river at dusk](docs/alien-dusk.jpg) |
 
-A walkable rainforest in the browser, with a river, a waterfall, wildlife and two rangers, JS and AS. It is a static site built with three.js and Vite. There is no backend.
+It is a static site built with three.js and Vite. There is no backend.
 
 ## Play it
 
@@ -15,16 +17,32 @@ npm install
 npm run dev
 ```
 
+`npm test` runs the checks and `npm run build` writes the finished site to `dist/`.
+
+Both worlds use W A S D to walk, Shift to run, the mouse to look and M for sound. On a phone, drag to look and hold two fingers to walk.
+
+## The Amazon
+
+A walkable rainforest with a river, a waterfall, wildlife and two rangers, JS and AS.
+
+![The two rangers on the forest trail](docs/amazon-rangers.jpg)
+
+| On the trail | Capybaras by the river |
+|---|---|
+| ![A ranger walking a leafy trail](docs/amazon-trail.jpg) | ![Capybaras on the bank below the waterfall](docs/amazon-river.jpg) |
+
 | Key | Action |
 |---|---|
-| W A S D, Shift, mouse | Walk, run, look |
 | C | Swap between JS and AS |
 | V | See through their eyes |
-| M | Sound |
 
 ## The alien world
 
-Lantern forests, a river and a broken moon, grown from a seed by AstrobotanyJS. You play an explorer made with Crayon Humans. Same movement keys, plus:
+Lantern forests, a river and a broken moon, grown from a seed by AstrobotanyJS. You play an explorer made with Crayon Humans.
+
+| The explorer | By day |
+|---|---|
+| ![The explorer in her suit by the river](docs/alien-explorer.jpg) | ![The explorer looking over the lantern forest by day](docs/alien-day.jpg) |
 
 | Key | Action |
 |---|---|
@@ -36,7 +54,7 @@ Add `?planet=Reef%20sky` or `?seed=7` to the address for other worlds. Planet na
 
 To change the explorer, edit `tools/build-explorer.mjs`. Then run `npm start` in `sources/crayon-humans`, and `node tools/build-explorer.mjs` from the top folder in a second terminal.
 
-`npm test` runs the checks and `npm run build` writes the finished site to `dist/`.
+The pictures of the explorer are made with [Crayon Humans](https://github.com/hyp3rclaw/crayon-humans) by Crayon.
 
 ## Put it on Netlify
 
@@ -49,6 +67,7 @@ Import this repo in Netlify and deploy. `netlify.toml` already holds the build c
 | `src/`, `index.html` | The Amazon |
 | `src/alien/`, `alien.html` | The alien world |
 | `public/` | The characters and the macaw |
+| `docs/` | The pictures on this page |
 | `vendor/` | The plant libraries, packed from ProcThreeTree and AstrobotanyJS |
 | `tools/` | Setup and the scripts that made the characters |
 | `.claude/skills/` | 32 agent skills. Claude Code loads them when opened in this folder |
